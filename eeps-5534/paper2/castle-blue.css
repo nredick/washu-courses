@@ -1,0 +1,339 @@
+/* @theme castle-blue */
+/* author: rnd195 github.com/rnd195 */
+/* license: MIT github.com/rnd195/my-marp-themes/blob/live/licenses/LICENSE */
+
+@import "default";
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+
+:root {
+  font-family: "Inter", "Arial";
+  --main: #092e4d;
+  --secondary: #f4f7fa;
+  --tertiary: #e6ecf2;
+  --text-light: #f0f4f8;
+  --text-dark: #1e2d3b;
+  --text-mid: #5c7085;
+  --highlight: #f8d862ab;
+  --dark: #0f0528;
+  --tiny-font: 0.5em;
+  --shadow: 4px 8px 8px hsl(210deg 25% 15% / 0.18);
+  --border: 1px solid #1d2f40;
+}
+
+
+/* --- HEADINGS --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-dark);
+}
+
+h1:nth-of-type(1) {
+  background: var(--main);
+  color: var(--text-light);
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 1.5em;
+  height: auto;
+  padding: 0.45em 0.6em 0.3em 0.6em;
+  text-indent: 0;
+  position: absolute;
+  font-size: 1.35em;
+  text-wrap: wrap;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+
+/* --- TEXT --- */
+code {
+  font-family: "JetBrains Mono";
+  background-color: var(--secondary);
+  border: var(--border);
+  padding: 0.1em 0.2em 0.1em 0.2em;
+  color: var(--text-dark);
+}
+
+pre {
+  font-family: "JetBrains Mono";
+  background-color: var(--secondary);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+
+blockquote {
+  background: var(--secondary);
+  border-left: 10px solid var(--main);
+  margin: 0.5em;
+  padding: 0.5em;
+  box-shadow: var(--shadow);
+}
+
+mark {
+  background-color: var(--highlight);
+  border-radius: 5px;
+  padding: 0.1em 0.2em 0.1em 0.2em;
+}
+
+/* Smaller inline math */
+.katex {
+  font: normal 1.05em KaTeX_Main, serif;
+}
+
+
+/* --- TABLES --- */
+table {
+  display: block;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+}
+
+th {
+  background-color: var(--main);
+  color: var(--text-light);
+}
+
+table, th, td {
+  border: var(--border) !important;
+}
+
+
+/* --- IMAGES --- */
+img {
+  /* border: var(--border);
+  border-radius: 5px; */
+}
+
+img[alt~="center"] {
+  display: block;
+  margin: 0 auto;
+}
+
+p:has(> img) {
+  text-align: center;
+  line-height: 1.25;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+p:has(> img) br {
+  display: none;
+}
+
+img + em,
+img + br + em {
+  display: block;
+  margin-top: -0.35em;
+  margin-bottom: 0;
+  padding-top: 0;
+  font-style: normal;
+  font-size: var(--tiny-font);
+  line-height: 1.2;
+  color: var(--text-mid);
+  text-align: center;
+}
+
+section img {
+  max-height: 62vh;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+
+/* --- HEADER & FOOTER --- */
+header {
+  color: var(--text-mid);
+  text-align: left;
+  position: absolute;
+  top: 95.2%;
+  right: 0;
+  left: 1.5%;
+  font-size: var(--tiny-font);
+}
+
+footer {
+  color: var(--text-mid);
+  position: absolute;
+  text-align: center;
+  top: 95.2%;
+  right: 0;
+  left: 0;
+  font-size: var(--tiny-font);
+}
+
+section::after {
+  color: var(--text-mid);
+  position: absolute;
+  text-align: right;
+  top: 95.2%;
+  right: 0;
+  left: -1.5%;
+  font-size: var(--tiny-font);
+  content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total);
+  width: 100%;
+}
+
+/* Bottom bar & vertical clearance for 2-line headers */
+section {
+  box-shadow: inset 0 -1.42em 0 var(--tertiary);
+  padding-top: 4.6em;
+  padding-bottom: 2.2em;
+}
+
+
+/* --- CUSTOM CLASSES --- */
+
+/* <!-- _class: tinytext --> */
+section.tinytext > p,
+section.tinytext > ul,
+section.tinytext > blockquote {
+  font-size: var(--tiny-font);
+}
+
+/* <!-- _class: title --> */
+section.title {
+  background: var(--main);
+  background: linear-gradient(360deg, var(--main) 0%, var(--dark) 100%);
+  box-shadow: var(--main);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+section.title > h1,
+section.title > h1:nth-of-type(1) {
+  background: none;
+  text-wrap: unset;
+  text-indent: 0;
+  font-size: 2em;
+  padding: 0.75em 0em 0.1em 0em;
+  width: 90%;
+  top: 15%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  /* border-bottom: 0.1em solid var(--text-light); */
+  height: 4em;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+section.title > p {
+  top: 10.5em;
+  font-size: 1.1em;
+  position: absolute;
+  color: var(--text-light);
+  top: 15% auto;
+  left: 0;
+  right: 0;
+  margin: 15pt auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+section.title > header,
+section.title > footer,
+section.title::after {
+  display: none;
+}
+
+/* <!-- _class: split-right --> */
+section.split-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  align-items: center;
+  column-gap: 1.5em;
+  padding-top: 4.6em;
+  padding-bottom: 2.2em;
+}
+
+section.split-right > ul,
+section.split-right > ol,
+section.split-right > p:not(:has(> img)) {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+section.split-right > p:has(> img) {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  width: 100%;
+}
+
+section.split-right > img {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+}
+
+section.split-right img {
+  max-height: 60vh;
+  max-width: 100%;
+}
+
+section.split-right > p:has(> img) em {
+  margin-top: 0.45em;
+}
+
+/* <!-- _class: side-by-side --> */
+section.side-by-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 4.6em;
+  padding-bottom: 2.2em;
+}
+
+section.side-by-side .two-imgs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5em;
+  width: 100%;
+  margin: auto 0;
+}
+
+section.side-by-side figure {
+  flex: 1 1 0;
+  max-width: 48%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section.side-by-side figure img {
+  max-height: 60vh;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+section.side-by-side figcaption {
+  margin-top: 0.35em;
+  font-size: var(--tiny-font);
+  line-height: 1.2;
+  color: var(--text-mid);
+  text-align: center;
+}
