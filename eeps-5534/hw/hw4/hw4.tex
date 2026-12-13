@@ -1,0 +1,434 @@
+\documentclass{template}
+
+% --- PACKAGES ---
+% \usepackage[margin=1in, headheight=14pt, top=1.2in]{geometry}
+% \usepackage{amsmath,amssymb}
+% \usepackage{graphicx}
+% \usepackage{enumitem}
+% \usepackage{hyperref}
+% \usepackage{fancyhdr}
+% \usepackage{float}
+\usepackage{xcolor}
+\usepackage{mdframed}
+\usepackage{etoolbox}
+\usepackage{pdfpages}
+\usepackage{cancel}
+
+\DeclareSIUnit\yr{yr}
+
+\graphicspath{{attachments/}}
+
+% --- TOGGLE FOR ANSWERS ---
+% Set to \toggletrue{showanswers} to display answers.
+% Set to \togglefalse{showanswers} to hide answers.
+\newtoggle{showanswers}
+\toggletrue{showanswers}
+
+% --- CUSTOM SOLUTION ENVIRONMENT ---
+\newmdenv[
+  backgroundcolor=white,
+  linecolor=blue!60!black,
+  linewidth=1.5pt,
+  topline=false,
+  rightline=false,
+  bottomline=false,
+  leftmargin=2pt,
+  innerleftmargin=10pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=8pt,
+  skipbelow=8pt
+]{solutionbox}
+
+\newcommand{\solution}[1]{%
+\iftoggle{showanswers}{%
+\begin{solutionbox}
+        #1
+\end{solutionbox}%
+  }{}%
+}
+
+% \usepackage[]{opensans} % Loads Open Sans font family
+% \newcommand{\solution}[1]{%
+%   \iftoggle{showanswers}{%
+%     \begin{solutionbox}
+%         \fontsize{10}{12}\opensans #1
+%     \end{solutionbox}%
+%   }{}%
+% }
+
+\addbibresource{/Users/nathalieredick/repos/research/vault/Library.bib}
+
+
+% --- HEADER & FOOTER CONFIGURATION ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{EEPS 5534: Interior of the Earth}}
+\rhead{\textbf{Problem Set 4}}
+\cfoot{\thepage}
+
+
+\title{\textbf{Problem Set 4}}
+\author{Nathalie Redick}
+\date{Due: Dec. 7, 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+
+% ------------------------------------------------------------
+% QUESTION 1
+% ------------------------------------------------------------
+\item We can compute the order-of-magnitude rate of upwelling and downwelling in the Earth's mantle in a simple way…
+
+\begin{enumerate}[label=\Alph*)]
+
+    \item The global average heat flux measured at the Earth's surface that comes from the mantle is 70 \unit{\milli\watt\per\m\squared}. Assume that this amount of heat is delivered to the surface via vertical upflow of mantle material. Compute the velocity of upflow of the mantle needed for the heat flow to be supplied to the surface. Assume that the temperature of the deep mantle is about 1400\unit{\celsius}, and that the heat capacity of the mantle is 1000 \unit{\joule\per\kg\per\kelvin}.
+
+    \solution{
+
+        Using the equation for heat flux given in the notes:
+
+        \begin{equation}
+            q = v\rho c_p \Delta T
+        \end{equation}
+
+        The required upflow velocity can be calculated as follows, assuming an average mantle density, $\rho_m$, of $\qty{3500}{\kg\per\m\cubed}$ (as given in question 3A).
+
+        \begin{align*}
+            v &= \frac{q}{\rho_m c_p \Delta T}\\
+            &= \frac{\qty{0.070}{\watt\per\m\squared}}{\qty{3500}{\kg\per\m\cubed} \cdot \qty{1000}{\joule\per\kg\per\kelvin} \cdot \qty{1400}{\celsius}}\\
+            &\approx \qty{1.43e-11}{\m\per\s} = \boxed{\qty{4.51e-7}{\km\per\yr}}
+        \end{align*}
+    }
+
+    \item It is useful to compare this with the known rate of plate tectonics. Plate tectonics creates oceanic lithosphere at a rate of 3 \unit{\km\squared\per yr}. That is, [a volume of] lithosphere of thickness 100 \unit{\km} (somewhat uncertain) multiplied by surface area 3 \unit{\km\squared} (volume = 300 \unit{\km\cubed}) comes up at the ridges each year. Obtain the world average upflow in the mantle by dividing this volume by the area of the Earth (radius = 6371 \unit{\km}).
+
+    Compare this upflow with the number obtained in part (A) above. Is most of the heat flow of the Earth associated in some way with upwelling material at spreading centers?
+
+    \solution{
+
+        Assuming a spherical Earth, its surface area is:
+
+        \begin{align*}
+            S_E &= 4 \pi r^2\\
+            &= 4 \pi \cdot \qty{6371}{\km}^3\\
+            &= \qty{510064471.9}{\km\squared}
+        \end{align*}
+
+        The average global upflow is calculated as:
+
+        \begin{align*}
+            \frac{\qty{300}{\km\cubed\per\yr}}{\qty{510064471.9}{\km\squared}} &= \qty{5.88e-7}{\km\per\yr}
+        \end{align*}
+
+        This suggests that $\qty{4.51e-7}{\km\per\yr}/\qty{5.88e-7}{\km\per\yr} \approx 81\%$ of the heat flow is associated with upflow at spreading centers.
+
+    }
+
+\end{enumerate}
+
+% ------------------------------------------------------------
+% QUESTION 2
+% ------------------------------------------------------------
+
+\item Subducting slabs produce the largest forces moving the plates.
+
+\begin{enumerate}[label=\Alph*)]
+
+    \item Estimate the force per unit length along strike of a subduction zone from negative thermal buoyancy forces if the temperature anomaly in the slab is \qty{800}{\celsius}, and the slab is \qty{50}{\km} thick. Assume the coefficient of thermal expansion is \qty{2.5e-5} {\per\kelvin}. Calculate your answer for slab lengths of \qty{200}{\km}, \qty{400}{\km}, and \qty{600}{\km}.
+
+    \solution{
+
+        Using the relationship for the buoyancy force in 2D (per unit length) given during lecture:
+
+        \begin{equation}
+            F_b = g A \rho \alpha \Delta T
+        \end{equation}
+
+        The negative thermal buoyancy force can be calculated as follows, assuming an average (upper) mantle density of \qty{3300}{\kg\per\m\cubed}:
+
+        \begin{align*}
+            F_b &= g A \rho \alpha \Delta T = g [l \cdot w] \rho \alpha \Delta T \\
+            &= \qty{9.81}{\m\per\s\squared} \cdot l \cdot \qty{50000}{\m} \cdot \qty{3300}{\kg\per\m\cubed} \cdot \qty{2.5e-5}{\per\kelvin} \cdot \qty{800}{\kelvin}
+        \end{align*}
+        \begin{align*}
+            F_b(\qty{200}{\km}) &= \qty{6.47e12}{\kg\per\s\squared} \\
+            F_b(\qty{400}{\km}) &= \qty{1.29e13}{\kg\per\s\squared} \\
+            F_b(\qty{600}{\km}) &= \qty{1.94e13}{\kg\per\s\squared}
+        \end{align*}
+
+        % julia> F_b(l) = 9.81 * l * 50000 * 3300 * 2.5*10^(-5) * 800;
+
+        % julia> F_b([200e3, 400e3, 600e3])
+        % 3-element Vector{Float64}:
+        % 6.474600000000001e12
+        % 1.2949200000000002e13
+        % 1.9423800000000004e13
+    }
+
+    \item Now estimate the stress at the top of the slab (note that stress is force/area). Assume that the slab is vertical.
+
+    \begin{equation}
+        \sigma = \frac{F}{A}
+    \end{equation}
+
+    \solution{
+
+        \begin{align*}
+            \sigma &= \frac{F_b}{w} = \frac{F_b}{\qty{50000}{\m}} \\[1ex]
+            \sigma(\qty{200}{\km}) &= \frac{\qty{6.47e12}{\kg\m\per\s\squared}}{\qty{50000}{\m}} = \qty{129}{\mega\pascal} \\
+            \sigma(\qty{400}{\km}) &= \frac{\qty{1.29e13}{\kg\m\per\s\squared}}{\qty{50000}{\m}} = \qty{259}{\mega\pascal} \\
+            \sigma(\qty{600}{\km}) &= \frac{\qty{1.94e13}{\kg\m\per\s\squared}}{\qty{50000}{\m}} = \qty{388}{\mega\pascal}
+        \end{align*}
+
+        where $w$ is the width rather than the area, because $F_b$ is the force per unit length.
+
+        % julia> sigma(F_b) = F_b / 50000;
+
+        % julia> sigma(F_b([200e3, 400e3, 600e3]))
+        % 3-element Vector{Float64}:
+        % 1.2949200000000001e8
+        % 2.5898400000000003e8
+        % 3.8847600000000006e8
+    }
+
+\end{enumerate}
+
+
+% ------------------------------------------------------------
+% QUESTION 3
+% -----------------------------------------------------------
+% \newpage
+\item The olivine ($\alpha$) – wadsleyite ($\beta$) phase transition at about \qty{410}{\km} depth can exert a strong influence on the slab buoyancy force. The thermodynamics of this reaction predicts that the phase transition will occur at a shallower depth in the cold slab than in the surrounding mantle. The presence of dense wadsleyite surrounded by olivine above \qty{410}{\km} depth will cause an additional buoyancy force.
+
+\textbf{Use the slab parameters given in the problem above to estimate this additional buoyancy force.} Assume that the mantle is \qty{60}{\percent} olivine, that the Clapeyron slope of the reaction is \qty{3}{\mega\pascal/\kelvin}, and that the densities of olivine and wadsleyite are \qty{3.68}{\gram/\cubic\cm} and \qty{4.04}{\gram/\cubic\cm} respectively at a depth of about \qty{400}{\km}.
+\solution{
+    The additional buoyancy force driven by the density contrast of the deflected transition for each slab length can be calculated as follows, with the additional constraint that only 60\% of the mantle is olivine. The 200 km slab is ignored, because it does not extend to the 410 km phase transition. For each slab, we are interested in the buoyancy force of the deflected portion above the slab; that is, the length of slab between the top of the deflected phase transition and the top of the transition zone, because beneath 410 km the surrounding mantle is also wadsleyite, so there is no density contrast.
+    \begin{align*}
+        \Delta F_b &= g A \Delta\rho X_{ol}\\
+        \Delta F_b(400 km)
+        &= \qty{9.81}{\m\per\s\squared} \cdot
+        \qty{56000}{\m} \cdot
+        \qty{50000}{\m} \cdot
+        (4040 - 3680)\,\unit{\kg\per\m\cubed} \cdot
+        % \qty{4040 - 3680}{\unit{\m}} \cdot
+        % \qty{800}{\unit{\kelvin}} \cdot
+        % \qty{2.5e-5}{\per\kelvin} \cdot
+        0.6\\
+        &\approx \boxed{\qty{5.93e11}{\kg\per\s\squared}}\\
+        \Delta F_b(600 km)
+        &= \qty{9.81}{\m\per\s\squared} \cdot
+        \qty{66480}{\m} \cdot
+        \qty{50000}{\m} \cdot
+        (4040 - 3680)\,\unit{\kg\per\m\cubed} \cdot
+        % \qty{4040 - 3680}{\unit{\m}} \cdot
+        % \qty{800}{\unit{\kelvin}} \cdot
+        % \qty{2.5e-5}{\per\kelvin} \cdot
+        0.6\\
+        &\approx \boxed{\qty{7.04e13}{\kg\per\s\squared}}
+        % \Delta F_b(600 km) &= g A \Delta\rho X_{ol}
+    \end{align*}
+}
+
+\begin{enumerate}[label=\Alph*)]
+
+    \item How much uplift of the olivine-wadsleyite transition is caused by the temperature anomaly in the slab?
+
+    \solution{
+
+        The elevation of the deflected transition, $dy$, can be calculated as follows, using Equation 4.257 of \textcite{turcotteGeodynamics2014}:
+
+        \begin{align*}
+            \frac{dy}{dT} &= \frac{\gamma}{\rho g}\\
+            dy &= \frac{\gamma \cdot dT}{\rho g}\\
+            &= \frac{\qty{3e6}{\pascal/\kelvin}\cdot\qty{800}{\kelvin}}{\qty{3680}{\kg\per\m\cubed}\cdot\qty{9.81}{\m\per\s\squared}}\\
+            &\approx \qty{66480}{\m} = \boxed{\qty{66.48}{\km}}
+        \end{align*}
+
+    }
+
+    \item How would this affect the total buoyancy force per unit length of a 600 \unit{\km} long vertical slab? What would be the stress at the top of the slab, including the effects of the phase transition?
+
+    \solution{
+
+        The total buoyancy force per unit length (including the density constrast of the deflected transition and the temperature contrast in question 2) can be calculated by adding the additional buoyancy force driven by the density contrast of the deflected phase transition for the 600 km slab calculated above ($\Delta F_b(600 km)$) to the result of question 2A for the force per unit length driven by the negative thermal buoyancy ($F_b(600 km)$).
+
+        \begin{align*}
+            F_{b,\text{total}}(600 km) &= F_b(600 km) + \Delta F_b(600 km) \\
+            &= \qty{1.94e13}{\kg\per\s\squared} + \qty{7.04e12}{\kg\per\s\squared} \\
+            &\approx \boxed{\qty{2.64e13}{\kg\per\s\squared}}
+        \end{align*}
+
+        The total stress at the top of the slab can be calculated by dividing the above result by the width of the slab, as in question 2B.
+
+        $$ \frac{\qty{2.64e13}{\kg\per\s\squared}}{\qty{50000}{\m}} = \boxed{\qty{528}{\mega\Pa}} $$
+
+    }
+
+\end{enumerate}
+
+% ------------------------------------------------------------
+% QUESTION 4
+% ------------------------------------------------------------
+% \newpage
+\item For a sphere of uniform density rotating around an axis through its center, the moment of inertia (I) is: $I = 0.4$ \unit{M\,r\squared}; where $M$ is the mass of the sphere and $r$ is the radius. We are going to ignore the crust for this problem, as it is volumetrically insignificant.
+
+\begin{enumerate}[label=\Alph*)]
+
+    \item What is the moment of inertia for a spherical Earth-sized planet composed entirely of peridotite? Assume an average density of peridotite as 3500 \unit{\kg\per\m\cubed}, somewhat greater than the density at the surface due to high pressures at depth. Give your answer in units of \unit{\kg\m\squared}. Ignore any phase changes.
+
+    \solution{
+
+        The mass for the MOI can be calculated from the volume of a sphere:
+        \begin{align*}
+            V &= \frac{4}{3}\pi r^3 = \frac{4}{3}\pi \left(\qty{6371000}{\m}\right)^3 \approx \qty{1.083e21}{\m\cubed} \\
+            M &= \rho V = \qty{3500}{\kg\per\m\cubed} \cdot \qty{1.083e21}{\m\cubed} \approx \qty{3.79e24}{\kg} \\
+            I &= 0.4 \cdot \qty{3.79e24}{\kg} \cdot \left(\qty{6371000}{\m}\right)^2 \\
+            &\approx \boxed{\qty{6.16e37}{\kg\m\squared}}
+        \end{align*}
+
+        % julia> I(M, r) = 0.4 * M * r^2
+        % I (generic function with 1 method)
+
+        % julia> V(r) = 4/3 * π * r^3
+        % V (generic function with 1 method)
+
+        % julia> M = 3500 * V(6371e3)
+        % 3.791224208960138e24 kg
+
+        % julia> I(M, 6371e3)
+        % 6.15537718368804e37 kg m^3
+    }
+
+    Observations of Earth’s rotational velocity indicate that the true moment of inertia is 0.331 M\textsubscript{e}r\textsubscript{e}$^2$ (less than the value you calculated for part A). So, the assumption of uniform density does not hold for the Earth, we need at least two layers of different densities.
+
+    \item Now include the core in your calculation. Assume the radius of the core is 3485 \unit{\km} and that its density is 12000 \unit{\kg\per\m\cubed}.
+
+    Hint: moment of inertia is additive, meaning that you can treat the Earth MOI as the sum of the MOI of two separate bodies. Since the formula for the moment of inertia of a spherical shell is a messy polynomial, I suggest you treat the Earth as the sum of two spheres. One is the Earth-sized, uniform peridotite sphere from \#1 and the other is a sphere the size of the core, whose density is the difference between core and mantle density.
+
+    \solution{
+        % wip q4b
+        \begin{align*}
+            V_c &= \frac{4}{3}\pi r^3 = \frac{4}{3}\pi \left(\qty{3485000}{\m}\right)^3 \approx \qty{1.77e20}{\m\cubed} \\
+            M_c &= \Delta\rho V = (12000-3500) \unit{\kg\per\m\cubed} \cdot \qty{1.77e20}{\m\cubed} \approx \qty{1.51e24}{\kg} \\
+            I_c &= 0.4 \cdot \qty{1.51e24}{\kg} \cdot \left(\qty{3485000}{\m}\right)^2 \approx \qty{7.31e36}{\kg\m\squared} \\
+            I_{\text{tot}} &= I + I_c = \qty{6.16e37}{\kg\m\squared} + \qty{7.31e36}{\kg\m\squared} = \boxed{\qty{6.89e37}{\kg\m\squared}}
+        \end{align*}
+    }
+
+    \item Compare your answer for B with the actual value of 0.331 M\textsubscript{e}r\textsubscript{e}$^2$. Why are they somewhat different? What assumption that you made caused the most error?
+
+    \solution{
+        % wip q4c
+
+        Total mass, including the denser core is $\qty{3.79e24}{\kg}+ \qty{1.51e24}{\kg} = \qty{5.3e24}{\kg}$.
+
+        \begin{align*}
+            \frac{I}{M_e r_e^2} &= \frac{\qty{6.89e37}{\kg\m\squared}}{\qty{5.3e24}{\kg}\cdot\qty{6371}{\km}}\\
+            &\approx 0.320 M_e r_e^2
+        \end{align*}
+
+        This is less than the actual value of 0.331 M\textsubscript{e}r\textsubscript{e}$^2$, likely because it does not properly account for how density increases with depth, and instead assumes two average densities for the two shells of the Earth approximated here.
+
+        % julia> (0.331 * 3.791224208960138e24 * (6371e3)^2) + (0.331 * 1.5070091261309189e24 * (3485e3)^2)
+        % 5.699402758152386e37
+
+        % The assumption that likely causes the most error in this calculation is the assumption that the Earth is a perfect sphere, when it is actually an oblate spheroid.
+    }
+
+    \item So far, we have ignored the existence of separate inner and outer cores. It is thought that the denser inner core is growing as the outer core crystallizes. How does the Earth’s moment of inertia change as the inner core crystallizes?
+
+    \solution{
+        As the inner core crystallizes, which is denser than the outer core, the amount of mass concentrated at the center increases, which decreases the moment of inertia.
+    }
+
+\end{enumerate}
+
+% ------------------------------------------------------------
+% QUESTION 5
+% ------------------------------------------------------------
+
+\item Hydrated subducted lithosphere can be metamorphosed, and contain water. Oceanic crust would become amphibolite. Both serpentine and chlorite are minerals that are important for ultramafic metamorphism, and can bring H2O to depth during subduction. Subsequent breakdown releases that H2O back into the mantle wedge. The simplified composition in weight percent oxides of serpentine, chlorite (clinochlore), and average mantle composition of the Earth are given below:
+
+\begin{center}
+\begin{tabularx}{0.75\textwidth}{XXXX}
+\toprule
+\textbf{Oxide} & \textbf{Serpentine} & \textbf{Chlorite} & \textbf{Average Mantle} \\
+\midrule
+\ce{SiO2} & 44.0 & 27.0 & 45.0 \\
+\ce{MgO} & 43.0 & 31.0 & 22.0 \\
+\ce{FeO} & 0.0 & 1.0 & 8.0 \\
+\ce{Al2O3} & 0.0 & 28.0 & 4.0 \\
+\ce{CaO} & 0.0 & 0.0 & 3.0 \\
+\ce{Na2O} & 0.0 & 0.0 & 0.5 \\
+\ce{H2O} & 13.0 & 13.0 & 0.0 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{enumerate}[label=\Alph*)]
+
+    \item Calculate how much of the mantle \textbf{could} be serpentinized and how much \textbf{could} be chloritized, assuming water was not the limiting variable.
+
+    \solution{
+        First, calculate the oxide ratios to determine the limiting variable:
+
+        \begin{itemize}
+            \item Serpentinite \ce{SiO2} ratio = 1.02
+            \item Serpentinite \ce{MgO} ratio = \boxed{0.51}
+            \item Chlorite \ce{SiO2} ratio = 1.67
+            \item Chlorite \ce{MgO} ratio = 0.71
+            \item Chlorite \ce{FeO} ratio = 8.0
+            \item Chlorite \ce{Al2O3} ratio = \boxed{0.14}
+        \end{itemize}
+
+        Max serpentinization: 51.16\% limited by \ce{MgO}.
+        Max chloritization: 14.29\% limited by \ce{Al2O3}.
+
+    }
+
+    \item Metamorphic basaltic crust could retain \ce{H2O} as amphibole. At most, amphibole contains 2.5 wt\% \ce{H2O}. Assuming the oceanic crust is fully amphibolitized, and is 7 \unit{\km} thick, and your answers to part A, how deep would your mantle have to be fully serpentinized to have an equal amount of \ce{H2O}? How deep would it have to be if it was fully chloritized but had no serpentine?
+
+    \solution{
+
+        See attached code for calculations.
+
+        Depth for fully serpentinized mantle: 2.26 km
+
+        Depth for fully chloritized mantle: 8.08 km
+    }
+
+    \item It is not reasonable to assume that the mantle is 100\% serpentinized, construct a plot of percent serpentinized vs. depth necessary to reach 2.5 wt\% \ce{H2O}, what depths do you think are reasonable to assume serpentinization can occur? What petrological and geophysical constraints could you think about that would factor into what is reasonable?
+
+    \solution{
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.75\textwidth]{q5}
+            % \caption{CAPTION}
+            \label{fig:q5}
+        \end{figure}
+
+        I think it is reasonable to assume serpentinization can occur from the calculated 2.26 km depth to perhaps around ~10 km (12–13\% serpentinization). Important petrological constraints would include (but not limited to) the stable temperature range of serpentinite mineral phases, the amount of water still present at a given depth (as opposed to volatilized/returned to surface), and limiting oxide components. Similarly, an important geophysical constraint might be how fracturing and permeability (decreases with pressure) influence where and how water reaches a given depth.
+    }
+
+\end{enumerate}
+
+\end{enumerate}
+
+% \section*{Acknowledgments}
+% Conversion of questions from Word into LaTeX provided by Claude (October 2026 version). Plots produced in Python, with some formatting assistance from Google Gemini (v. Oct. 2026).
+
+\singlespacing
+\printbibliography[title={References}]
+
+\includepdf[pages=-]{hw4-code.pdf}
+
+
+% \newpage
+
+\end{document}

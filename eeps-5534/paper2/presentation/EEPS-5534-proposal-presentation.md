@@ -36,19 +36,19 @@ Nathalie Redick
 Olivine makes up ~60% of the upper mantle by volume
 => we expect olivine to **dominate observed seismic anisotropy**
 
-![h:400px](figures/skemerInferringUppermantleFlow2016-fig1.png)
+![h:400px](../figures/skemerInferringUppermantleFlow2016-fig1.png)
 *Skemer & Hansen, 2016*
 
 ---
 # Olivine deforms along **slip systems** that define a **CPO**
 
-![h:500px](figures/skemerInferringUppermantleFlow2016-fig4.png)
+![h:500px](../figures/skemerInferringUppermantleFlow2016-fig4.png)
 *Skemer & Hansen, 2016*
 
 <!-- **CPO**: crystallographic preferred orientation -->
 
-<!-- ![left](figures/hansenReviewMechanismsGenerating2021-fig3.png)
-![right h:300px](figures/karatoGeodynamicSignificanceSeismic2008-fig6.png) -->
+<!-- ![left](../figures/hansenReviewMechanismsGenerating2021-fig3.png)
+![right h:300px](../figures/karatoGeodynamicSignificanceSeismic2008-fig6.png) -->
 
 ---
 <!-- _class: split-right -->
@@ -61,7 +61,7 @@ Olivine makes up ~60% of the upper mantle by volume
 - silica activity
 - oxygen fugacity
 
-![right h:550px](figures/hansenReviewMechanismsGenerating2021-fig3.png)
+![right h:550px](../figures/hansenReviewMechanismsGenerating2021-fig3.png)
 *Hansen et al., 2021*
 
 ---
@@ -81,22 +81,22 @@ Olivine makes up ~60% of the upper mantle by volume
 ---
 # The dominant olivine CPO fabric determines **how deformation can be interpreted** from seismic anisotropy
 
-![h:500px](figures/karatoGeodynamicSignificanceSeismic2008-fig8b.png)
+![h:500px](../figures/karatoGeodynamicSignificanceSeismic2008-fig8b.png)
 *Karato et al., 2008; modified after Kneller et al., 2005*
 
 ---
 # These fabrics include **A, B, C, D, E,** and **AG** types
 
-![h:500px](figures/karatoGeodynamicSignificanceSeismic2008-fig3.png)
+![h:500px](../figures/karatoGeodynamicSignificanceSeismic2008-fig3.png)
 *Karato et al., 2008; modified after Jung et al., 2006*
 
 ---
 # To predict the fabric, most models use maps based on environmental conditions
 
-<!-- ![center h:500px](figures/karatoGeodynamicSignificanceSeismic2008-fig4.png)
+<!-- ![center h:500px](../figures/karatoGeodynamicSignificanceSeismic2008-fig4.png)
 *Karato et al., 2008* -->
 
-![h:500px](figures/bernardRelationshipsOlivineCPO2019-fig1.png)
+![h:500px](../figures/bernardRelationshipsOlivineCPO2019-fig1.png)
 *Bernard et al., 2019*
 
 <!-- * MOTIVATION * -->
@@ -115,19 +115,19 @@ Olivine makes up ~60% of the upper mantle by volume
 <!-- _class: side-by-side -->
 # These traditional fabric maps are **deterministic** and **low-dimensional**
 
-<!-- ![alt text](figures/karatoGeodynamicSignificanceSeismic2008-fig4.png)
+<!-- ![alt text](../figures/karatoGeodynamicSignificanceSeismic2008-fig4.png)
 
-![alt text](figures/karatoGeodynamicSignificanceSeismic2008-fig6.png) -->
+![alt text](../figures/karatoGeodynamicSignificanceSeismic2008-fig6.png) -->
 
 <div class="two-imgs">
   <figure>
     2D Fabric Map (stress vs. water)
-    <img src="figures/karatoGeodynamicSignificanceSeismic2008-fig4.png" alt="Karato et al., 2008" />
+    <img src="../figures/karatoGeodynamicSignificanceSeismic2008-fig4.png" alt="Karato et al., 2008" />
     <figcaption>Karato et al., 2008</figcaption>
   </figure>
   <figure>
     3D Fabric Map (+temperature)
-    <img src="figures/karatoGeodynamicSignificanceSeismic2008-fig6.png" alt="Karato et al., 2008" />
+    <img src="../figures/karatoGeodynamicSignificanceSeismic2008-fig6.png" alt="Karato et al., 2008" />
     <figcaption>Karato et al., 2008</figcaption>
   </figure>
 </div>
@@ -252,7 +252,7 @@ Olivine makes up ~60% of the upper mantle by volume
 
 ``` -->
 
-![alt text](figures/proposed_workflow.png)
+![alt text](../figures/proposed_workflow.png)
 
 ---
 <!-- _class: split-right -->
@@ -262,14 +262,14 @@ Olivine makes up ~60% of the upper mantle by volume
 - For each sample, they report fabric strength indices, modal composition, stress estimations, temperature ranges, grain size, and measured water content
 - Train/test split will be pseudo-random, with whole localities held out for testing to prevent data leakage
 
-![alt text](figures/bernardRelationshipsOlivineCPO2019-fig2.png)
+![alt text](../figures/bernardRelationshipsOlivineCPO2019-fig2.png)
 *Bernard et al., 2019*
 
 ---
 <!-- _class: split-right -->
 # Model will be **benchmarked** against widely accepted CPO models
 
-![h:400px](figures/hansenReviewMechanismsGenerating2021-fig7.png)
+![h:400px](../figures/hansenReviewMechanismsGenerating2021-fig7.png)
 *Hansen et al., 2021*
 
 - Compare accuracy and efficiency to existing models
@@ -315,7 +315,7 @@ Based on:
   </figure>
 </div> -->
 
-![h:400px](figures/fratersImplementationUsabilityCrystal2021-fig7-mod.png)
+![h:400px](../figures/fratersImplementationUsabilityCrystal2021-fig7-mod.png)
 *modified from Fraters & Billen, 2021*
 
 - Models could determine a probability-weighted fabric based on instantaneous conditions at each node during model evolution
@@ -323,7 +323,7 @@ Based on:
 ---
 # They can also serve as a prior for seismic anisotropy inversions
 
-![alt text](figures/karatoGeodynamicSignificanceSeismic2008-fig10.png)
+![alt text](../figures/karatoGeodynamicSignificanceSeismic2008-fig10.png)
 *Karato et al., 2008*
 
 > At present, seismologists generally assume A-type fabric everywhere
