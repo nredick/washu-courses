@@ -51,7 +51,7 @@
 % ---------------------------------------------------------------
 % Spacing
 % ---------------------------------------------------------------
-\singlespacing               % change to \onehalfspacing or \singlespacing
+\doublespacing               % change to \onehalfspacing or \singlespacing
 \setlength\parindent{0.5in}
 \setlength{\parskip}{0in}
 
@@ -60,6 +60,9 @@
 % Retrieved 2026-12-12, License - CC BY-SA 4.0
 \setlength{\belowcaptionskip}{-10pt}
 
+\setlength{\intextsep}{20pt plus 2pt minus 4pt}
+\setlength{\textfloatsep}{20pt plus 2pt minus 4pt}
+
 \setlist{nosep}
 \setlist[itemize]{left=1ex}
 \setlist[enumerate]{left=1ex}
@@ -67,9 +70,9 @@
 % ---------------------------------------------------------------
 % Sections
 % ---------------------------------------------------------------
-\titleformat{\section}[hang]{\scshape\Large}{\thesection}{1.5ex}{}
-\titleformat{\subsection}[hang]{\scshape\large}{\thesubsection}{1.5ex}{}
-\titleformat{\subsubsection}[hang]{\scshape}{\thesubsubsection}{1.5ex}{}
+\titleformat{\section}[hang]{\bfseries\Large}{\thesection}{1.5ex}{}
+\titleformat{\subsection}[hang]{\bfseries\large}{\thesubsection}{1.5ex}{}
+\titleformat{\subsubsection}[hang]{\itshape}{\thesubsubsection}{1.5ex}{}
 
 % The * version of \titlespacing command removes the initial indentation of the first line in a section. The other arguments are for tuning the whitespace around the section title.
 \titlespacing{\section}{0pt}{2.5ex plus .5ex minus .2ex}{1.5ex}
@@ -126,8 +129,8 @@
     backend=biber,
     hyperref=true,
     backref=false,
-    style=authoryear-comp,
-    % style=ieee,
+    % style=authoryear-comp,
+    style=ieee,
     maxcitenames=2,
     mincitenames=1,
     maxbibnames=99,

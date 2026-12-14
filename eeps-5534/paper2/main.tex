@@ -49,6 +49,7 @@ Probabilistic Machine Learning Classifier For Olivine Crystallographic Preferred
 
 \pagenumbering{roman}
 % \doublespacing
+\doublespacing
 \section*{Project Summary}
 \addcontentsline{toc}{section}{Project Summary}
 
@@ -58,18 +59,18 @@ Probabilistic Machine Learning Classifier For Olivine Crystallographic Preferred
 \addcontentsline{toc}{subsection}{Overview}
 
 Seismic anisotropy, the directional dependence of seismic wave speed, is one of the most powerful tools for studying deformation in the Earth's interior. In the upper mantle, it is expected to result primarily from the crystallographic preferred orientation (CPO) of olivine. However, different olivine CPOs, or fabrics, form depending on the dominant slip system, which is set by local conditions. Accurate interpretations of deformation and mantle flow patterns require knowing which fabric(s) are present.
-Fabric type is commonly inferred from a 2D map of stress and water content, so anisotropy interpretations rest on a single, deterministic fabric assumption. Flow-aligned fabrics (e.g., A, C, E) are assumed across the wide range of conditions on the current map, and B-type fabric, whose fast orientation is perpendicular to flow, is often invoked to explain observations that violate this, such as trench-parallel anisotropy in subduction zones. However, these assumptions are poorly constrained; recent experiments suggest B-type fabric can form under a broader range of conditions than the map implies, while other studies find it is typically too weak to explain distinct trench-parallel anisotropy. The correct fabric, and therefore the inferred deformation, is uncertain, but that uncertainty is unquantified and difficult to carry into the interpretation.
+Fabric type is commonly inferred from a 2D map of stress and water content, so anisotropy interpretations rest on a single, deterministic fabric assumption. Flow-aligned fabrics (e.g., A, C, E) are assumed across the wide range of conditions on the current map, and B-type fabric, whose fast orientation is perpendicular to flow, is often invoked to explain observations that violate this, such as trench-parallel anisotropy is observed above the mantle wedge in subduction zones, B-type olivine fabrics are often invoked to explain parallel anisotropy in subduction zones. However, these assumptions are poorly constrained; recent experiments suggest B-type fabric can form under a broader range of conditions than the map implies, while other studies find it is typically too weak to explain distinct trench-parallel anisotropy is observed above the mantle wedge in subduction zones, B-type olivine fabrics are often invoked to explain parallel anisotropy. The correct fabric, and therefore the inferred deformation, is uncertain, but that uncertainty is unquantified and difficult to carry into the interpretation.
 The currently accepted fabric map also neglects other key factors such as temperature, pressure, and oxygen fugacity, and it assumes water content is diagnostic of fabric type, whereas recent studies show the relationship is complex and nonunique. Therefore, a multivariate fabric map that captures these interdependent controls is needed.
 We propose a probabilistic machine learning (ML) classifier that determines potentially stable fabrics from all known determining variables and encodes dependencies among intrinsically related ones (e.g., pressure and temperature). Rather than predicting a single fabric type, it gives the likelihood of each fabric under a given set of conditions. This would make fabric assumptions and uncertainty in seismic anisotropy interpretation and geodynamic modeling explicit and quantified.
 
-% Seismic anisotropy, the directional dependence of seismic wave speed, is one of the most powerful tools for studying deformation in the Earth's interior. In the upper mantle, it is expected to result primarily from the crystallographic preferred orientation (CPO) of olivine. However, different olivine CPOs, or fabrics, form depending on the dominant slip system, which is set by local conditions. This complicates the interpretation of deformation patterns from observations of seismic anisotropy. Observational studies commonly assume a single fabric type to simplify interpretations; typically those fabrics (A, C, E) whose fast orientations align with the flow direction because they are expected for a wide range of mantle conditions. Observations that do not match expected flow patterns, such as trench-parallel fast orientations in subduction zones, are often attributed to B-type fabric, whose fast orientations are perpendicular to flow. Yet recent experiments suggest B-type fabric can form under a broader range of conditions than previously thought, while other studies find it is typically too weak to explain distinct trench-parallel anisotropy, exemplifying the complexity of interpreting the correct fabric type and associated deformation pattern.
+% Seismic anisotropy, the directional dependence of seismic wave speed, is one of the most powerful tools for studying deformation in the Earth's interior. In the upper mantle, it is expected to result primarily from the crystallographic preferred orientation (CPO) of olivine. However, different olivine CPOs, or fabrics, form depending on the dominant slip system, which is set by local conditions. This complicates the interpretation of deformation patterns from observations of seismic anisotropy. Observational studies commonly assume a single fabric type to simplify interpretations; typically those fabrics (A, C, E) whose fast orientations align with the flow direction because they are expected for a wide range of mantle conditions. Observations that do not match expected flow patterns, such as trench-parallel anisotropy is observed above the mantle wedge in subduction zones, B-type olivine fabrics are often invoked to explain parallel fast orientations in subduction zones, are often attributed to B-type fabric, whose fast orientations are perpendicular to flow. Yet recent experiments suggest B-type fabric can form under a broader range of conditions than previously thought, while other studies find it is typically too weak to explain distinct trench-parallel anisotropy is observed above the mantle wedge in subduction zones, B-type olivine fabrics are often invoked to explain parallel anisotropy, exemplifying the complexity of interpreting the correct fabric type and associated deformation pattern.
 
 % Although laboratory experiments have provided a wealth of information on olivine fabric formation, applying it to seismic observations and geodynamic models remains a challenge. Fabric type is typically estimated with a 2D mapping based on stress and water content. This map neglects other key factors such as temperature, pressure, and oxygen fugacity. It also assumes water content is diagnostic of fabric type, whereas recent studies show the relationship is complex and nonunique. Therefore, a multivariate fabric map that captures these interdependent controls is needed. We propose a probabilistic machine learning (ML) classifier that determines potentially stable fabrics from all known determining variables and encodes dependencies among intrinsically related ones (e.g., pressure and temperature). Rather than predicting a single fabric type, it would give the likelihood of each fabric under a given set of conditions. This would allow fabric assumptions in anisotropy interpretation and geodynamic modeling to be made explicit and quantified, with an explicit representation of the uncertainty of the fabric types indicated.
 
 \subsection*{Intellectual Merit}
 \addcontentsline{toc}{subsection}{Intellectual Merit}
 
-This work will advance both the interpretation and understanding of seismic anisotropy by replacing the single-fabric assumption that underlies most studies with a quantified, probabilistic treatment of olivine fabric. By integrating additional controls on fabric formation (such as temperature and pressure, alongside stress and water content) and encoding their interdependencies, the proposed classifier will provide the first multivariate estimate of olivine fabric likelihood. In observational studies, it will support more nuanced interpretations of which fabrics may contribute to an observation, such as trench-parallel anisotropy in subduction zones. In geodynamic models, it will supply fabric likelihoods and explicit uncertainties for the computed conditions. Finally, feature importance analysis of the model will clarify how the controls on CPO development are interconnected and identify where experimental constraints are lacking, identifying crucial avenues for future research.
+This work will advance both the interpretation and understanding of seismic anisotropy by replacing the single-fabric assumption that underlies most studies with a quantified, probabilistic treatment of olivine fabric. By integrating additional controls on fabric formation (such as temperature and pressure, alongside stress and water content) and encoding their interdependencies, the proposed classifier will provide the first multivariate estimate of olivine fabric likelihood. In observational studies, it will support more nuanced interpretations of which fabrics may contribute to an observation, such as trench-parallel anisotropy is observed above the mantle wedge in subduction zones, B-type olivine fabrics are often invoked to explain parallel anisotropy in subduction zones. In geodynamic models, it will supply fabric likelihoods and explicit uncertainties for the computed conditions. Finally, feature importance analysis of the model will clarify how the controls on CPO development are interconnected and identify where experimental constraints are lacking, identifying crucial avenues for future research.
 
 \newpage
 \pagenumbering{arabic}
@@ -79,10 +80,9 @@ This work will advance both the interpretation and understanding of seismic anis
 % * The project description, typically up to 15 pages long, details what the proposer wants to do, why they want to do it, how they plan to do it, how they will know if they succeed, and what benefits could accrue if the project is successful.
 
 \subsection{Introduction}
-% wip Why (the hook) and what (the proposal), roughly 1 page
 
 % Deformation in the Earth's upper mantle records the history of plate tectonics and governs stress transfer within subduction zones, with consequences for natural hazards such as tsunamis and megathrust earthquakes.
-Understanding deformation within the Earth provides crucial information about both its past and evolution, as well as the modern state of stress responsible for hazards, plate motion, and other surface processes. With no way to directly observe processes in Earth's interior, we rely on indirect evidence: natural samples \parencite{nicolasMechanismsFlowNaturally1973,warrenEvolutionOlivineLattice2008,christensenCompilationElasticAnisotropy2026}, laboratory experiments \parencite{ismailDeformationUpperMantle2021,bonehEffectDeformationHistory2014,zhangLatticePreferredOrientation1995,karatoGeodynamicSignificanceSeismic2008,bystrickyHighShearStrain2000}, analogue and numerical modelling \parencite{drukenPatternsSeismicAnisotropy2011,kenyonMantleWedgeSeismic2022,fratersImplementationUsabilityCrystal2021,faccendaDevelopmentMantleSeismic2012}, and seismology \parencite{hessSeismicAnisotropyUppermost1964,savageSeismicAnisotropyMantle1999,almqvistSeismicPropertiesAnisotropy2017,wiensSeismologicalConstraintsStructure2004} to understand deformational processes inside the Earth. Our integrated understanding from such studies has made it possible to estimate large-scale mantle deformation \parencite{conradGlobalMantleFlow2007,silverSeismicAnisotropyContinents1996} and to characterize complex regional flow patterns \parencite{bodmerSeismicAnisotropyJuan2015,eakinComplexAnisotropyPeruvian2013,eakinSeismicAnisotropyCascadia2010,appiniPredictionComplexObserved2025,nidayComplexUpperMantle2020}. However, these interpretations must often make broad assumptions about which olivine fabric is dominant; there is a gap between our understanding of olivine crystallographic preferred orientation (CPO) fabric evolution based on natural and laboratory studies, and our ability to distinguish those fabrics from seismic observations or geodynamic models.
+Understanding deformation within the Earth provides crucial information about both its past and evolution, as well as the modern state of stress responsible for hazards, plate motion, and other surface processes. With no way to directly observe the dynamics of Earth's interior, we rely on indirect evidence: natural samples \parencite{nicolasMechanismsFlowNaturally1973,warrenEvolutionOlivineLattice2008,carterHighTemperatureFlow1970}, laboratory experiments \parencite{ismailDeformationUpperMantle2021,bonehEffectDeformationHistory2014,zhangLatticePreferredOrientation1995,karatoGeodynamicSignificanceSeismic2008,bystrickyHighShearStrain2000}, analogue and numerical modelling \parencite{drukenPatternsSeismicAnisotropy2011,kenyonMantleWedgeSeismic2022,fratersImplementationUsabilityCrystal2021,faccendaDevelopmentMantleSeismic2012}, and seismology \parencite{hessSeismicAnisotropyUppermost1964,savageSeismicAnisotropyMantle1999,almqvistSeismicPropertiesAnisotropy2017,wiensSeismologicalConstraintsStructure2004} to understand deformational processes inside the Earth. Our integrated understanding from such studies has made it possible to estimate large-scale mantle deformation \parencite{conradGlobalMantleFlow2007,silverSeismicAnisotropyContinents1996} and to characterize complex regional flow patterns \parencite{bodmerSeismicAnisotropyJuan2015,eakinComplexAnisotropyPeruvian2013,eakinSeismicAnisotropyCascadia2010,appiniPredictionComplexObserved2025,nidayComplexUpperMantle2020}. However, these interpretations must often make broad assumptions about which olivine fabric is dominant; there is a gap between our understanding of olivine crystallographic preferred orientation (CPO) fabric evolution based on natural and laboratory studies, and our ability to distinguish those fabrics from seismic observations or geodynamic models.
 
 In studies of shear wave splitting (SWS) produced by seismically anisotropic olivine fabrics, it is common to assume a single fabric type; however, this simplification does not reflect the complexities expected in regions like subduction zones, which have significant changes in temperature, pressure, stress, and water content throughout the subduction system.
 Figure~\ref{fig:karatoGeodynamicSignificanceSeismic2008-fig10} shows a theoretical distribution of olivine CPOs in the upper mantle, as proposed by \textcite{karatoGeodynamicSignificanceSeismic2008}; in regions with complex deformation such as mantle plumes (shown in yellow, on the left) or in subduction zones (righthand side of the schematic), we expect several fabric types to be present, therefore, the assumption of a single fabric type may be insufficient. This assumption is largely based on the standard 2D olivine CPO fabric map, shown in Figure~\ref{fig:bernardRelationshipsOlivineCPO2019-fig1}, which delineates boundaries between fabric types based on stress and water content. This widely accepted map suggests that A-, C-, and E-type olivine fabrics dominate a broad range of upper mantle conditions.
@@ -100,7 +100,7 @@ In order to bridge the gap between our understanding of olivine CPO evolution fr
 
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.45\textheight]{bernardRelationshipsOlivineCPO2019-fig1}
+    \includegraphics[height=0.5\textheight]{bernardRelationshipsOlivineCPO2019-fig1}
     \caption[Classic 2D Olivine CPO Fabric Map]{Standard 2D olivine CPO fabric map based on water content and stress, borrowed from \textcite{bernardRelationshipsOlivineCPO2019}, based on the original by \textcite{jungEffectWaterStress2006}. Fabric type boundaries are approximate, shown as dashed lines. For each fabric, the idealized alignment of the crystal axes and resultant set of pole figures are shown. Note that AG-type fabric is not depicted.}
     \label{fig:bernardRelationshipsOlivineCPO2019-fig1}
 \end{figure}
@@ -109,31 +109,78 @@ This work will replace the single-fabric assumption with a quantitative treatmen
 
 % Beyond the 2D fabric map shown in Figure~\ref{fig:bernardRelationshipsOlivineCPO2019-fig1}, several numerical models of olivine CPO evolution exist.
 
-
-% \begin{itemize}
-%   \item Seismic anisotropy as a key probe of mantle deformation; olivine CPO as its main source
-%   \item The problem: the fabric that forms depends on local conditions, so interpreting anisotropy requires knowing the fabric
-%   \item Current practice: fabric inferred from a 2D stress--water content map, leading to a single, deterministic fabric assumption with unquantified uncertainty
-%   \item The proposal: a multivariate, probabilistic ML classifier that gives the likelihood of each fabric
-%   \item Brief preview of the expected outcomes and impact (intellectual merit in one or two sentences)
-% \end{itemize}
-
-
-
-
 \subsection{Background}
-% todo What is known and where the gaps are, roughly 3--4 pages
-% \begin{itemize}
-%   \item Olivine slip systems and fabric types: fast orientation relative to flow
-%   \item Experimental constraints on fabric formation (stress, water content, temperature, pressure, oxygen fugacity)
-%   \item The 2D stress--water content map and how it is used in observational and geodynamic studies
-%   \item Case study: trench-parallel anisotropy in subduction zones and the B-type debate (broader formation conditions vs.\ too weak to explain observations)
-%   \item Limitations of the current map: omitted variables, water content as a nonunique diagnostic
-%   \item Prior ML or statistical approaches to this problem, if any
-% \end{itemize}
+
+\subsubsection{Formation and Observation of Olivine CPO Fabrics}
+
+% Mantle rocks flow within most parts of the upper mantle. Flow mechanisms can be broadly classified as diffusion creep or dislocation creep, which correspond to Newtonian and non-Newtonian (power-law) flow, respectively. Both types of mechanisms can generate a specific orientation of olivine crystals relative to the flow direction, often referred to as crystallographic preferred orientation (CPO).
+
+% CPO is a direct result of deformation, and CPO fabrics can provide information about the local conditions an aggregate experienced during deformation.
+
+Deformation in the upper mantle is accommodated by flow mechanisms, which can be broadly categorized as diffusion (Newtonian flow) or dislocation (non-Newtonian or power-law flow) creep \parencite{mainpricePressureSensitivityOlivine2005,raterronActivitiesOlivineSlip2012,ranalliRheologyEarth1995}. Dislocation creep and dislocation-accommodated grain boundary sliding (disGBS) \parencite{ohuchiDislocationaccommodatedGrainBoundary2015} are expected to be the primary mechanism responsible for CPO formation, although recent experiments indicate that diffusion creep can form weak fabrics \parencite{kimCharacterizationDiffusionCreepOlivine2025}. Minerals typically have several possible slip systems capable of accommodating deformation. The active, or "easiest", slip system is the one that requires the lowest critical resolved shear stress (CRSS). The easiest slip system depends on the local conditions \parencite[e.g., stress, temperature, water content or oxygen fugacity, and pressure; ][]{hansenReviewMechanismsGenerating2021}, and determines the resulting fabric type. Dynamic recrystallization (subgrain rotation and grain boundary migration) and grain-size-sensitive mechanisms such as grain boundary sliding can modify the fabric strength or type, but are not primary mechanisms for its formation \parencite{caoOlivineFabricsTectonic2017}. Figure~\ref{fig:bernardRelationshipsOlivineCPO2019-fig1} illustrates the most common olivine fabric types (A, B, C, D, and E; AG-type is not shown); the pole figure insets for each fabric type depict the ideal preferred orientation of the crystallographic axes. The fabric type controls how the crystalline seismic fast axes align relative to flow-driven strain, which allows us to make interpretations about mantle flow orientation from observations of CPO-induced seismic anisotropy \parencite{hansenReviewMechanismsGenerating2021,skemerInferringUppermantleFlow2016,karatoGeodynamicSignificanceSeismic2008,longConstraintsSubductionGeodynamics2013}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Olivine fabric types and their associated slip systems, denoted as
+  (slip plane)[slip direction]. Fabric types A--E follow the classification by
+  \textcite{karatoGeodynamicSignificanceSeismic2008}, based on the experiments of \textcite{jungWaterInducedFabricTransitions2001} and
+  \textcite{jungEffectWaterStress2006}; AG-type is commonly observed in natural peridotites,
+  but its origin remains debated and may involve several slip systems,
+  non-coaxial strain, or melt-related effects
+  \parencite{michibayashiNaturalOlivineCrystalfabrics2016}. Slip-system assignments for A, B, D and E are
+  after \textcite{michibayashiNaturalOlivineCrystalfabrics2016}. The C-type system is given as (100)[001],
+  consistent with [100] normal to the foliation and [001] parallel to the
+  lineation \parencite{katayamaNewTypeOlivine2004}, whereas \textcite{michibayashiNaturalOlivineCrystalfabrics2016} list
+  (001)[001].}
+  \label{tab:olivine-fabrics}
+  \begin{tabular}{lll}
+    \toprule
+    Fabric type & Dominant slip system \\
+    \midrule
+    A  & (010)[100] \\
+    B  & (010)[001] \\
+    C  & (100)[001] \\
+    D  & \{0$kl$\}[100] \\
+    E  & (001)[100] \\
+    AG & (010)[100] and (010)[001] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Different olivine fabrics produce different relationships between the SWS fast direction and the deformation geometry. Assuming simple shear and horizontal flow, A-, C-, D-, and E-type fabrics align the fast polarization direction with the shear direction (the long axis of the finite strain ellipsoid at large strain), so the observed fast direction approximates the flow direction; in contrast, B-type fabrics produce fast polarization directions oriented 90° from the shear direction \parencite{karatoGeodynamicSignificanceSeismic2008}. Recent studies indicate that B-type CPO may also occur under more conditions than initially thought \parencite{bernardRelationshipsOlivineCPO2019}, making it even more important to understand where B-type fabrics impact observed seismic anisotropy. This illustrates the importance of understanding the present fabric type to make accurate interpretations about deformation patterns.
+
+% \begin{table}[htbp]
+%   \centering
+%   \caption[Relationship between olivine fabrics and flow geometries]{Expected fast polarization direction for each olivine fabric type under different flow geometries, taken from Table 2 of \textcite{karatoGeodynamicSignificanceSeismic2008}.}
+%   \label{tab:karatoGeodynamicSignificanceSeismic2008-tab1}
+%   \begin{tabular}{lll}
+%     \toprule
+%     Fabric & Horizontal flow & Vertical planar flow \\
+%     \midrule
+%     A-type & Parallel to flow & Small splitting \\
+%     B-type & Normal to flow   & Parallel to the plane \\
+%     C-type & Parallel to flow & Normal to the plane \\
+%     D-type & Parallel to flow & Small splitting \\
+%     E-type & Parallel to flow & Small splitting \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+\subsubsection{Controls on Fabric Type}
+
+The standard 2D fabric map (see Figure~\ref{fig:bernardRelationshipsOlivineCPO2019-fig1}) was originally proposed by \textcite{jungEffectWaterStress2006}, and has been reproduced in several studies over the past two decades \parencite{karatoGeodynamicSignificanceSeismic2008,fratersImplementationUsabilityCrystal2021,bernardRelationshipsOlivineCPO2019}. Modifications, if any, are related to the \textcite{bellHydroxideOlivineQuantitative2003} water content calibration standard, rather than changes to fabric boundaries or characterization, despite numerous studies that have expanded our understanding of the many factors responsible for determining olivine CPO; it also fails to include AG-type fabric. The map is based on early experimental studies by \textcite{bystrickyHighShearStrain2000,zhangSimpleShearDeformation2000,jungWaterInducedFabricTransitions2001,katayamaNewTypeOlivine2004,jungEffectWaterStress2006}; however, more recent works suggest that there is no clear relationship between water content and CPO type \parencite{bernardRelationshipsOlivineCPO2019}.
+% todo paragraphs on recent studies, illustrating the importance and our new modern of CPO formation
+
+Ultimately, the map collapses a multivariate problem into 2D space, and fails to consider additional factors such as temperature, pressure, and oxygen fugacity which have also been shown to play crucial roles in determining the easiest slip system \parencite{hansenReviewMechanismsGenerating2021}.
+Two decades of work on the factors controlling olivine CPO, including temperature, pressure, oxygen fugacity, and strain geometry, have outpaced the traditional stress-water-content map, and a revised model is needed to reflect our modern understanding of olivine CPO.
+
+\subsubsection{Current CPO Models}
+
+Models of CPO evolution are often applied in forward modelling \parencite{fratersImplementationUsabilityCrystal2021,drukenPatternsSeismicAnisotropy2011,faccendaDevelopmentMantleSeismic2012,tommasiForwardModelingDevelopment1998}, by coupling geodynamic flow simulations to conceptual or numerical models of CPO, and in inverse models \parencite{faccendaECOMANOpensourcePackage2024,beckerMantleFlowWestern2006}, as a way to relate flow dynamics and seismological observations \parencite{bonehModelingOlivineCPO2015}. Several models have been proposed, but the D-Rex \parencite{kaminskiDRexProgramCalculation2004,biltonPyDRexPredictingCrystallographic2025,vedavyasDRexNewTool2026} and viscoplastic self-consistent (VPSC) \parencite{tommasiViscoplasticSelfconsistentEquilibriumbased2000} models are the most widely applied. For a detailed discussion of different CPO evolution models, refer to \textcite{hansenReviewMechanismsGenerating2021}.
+
+Both models calculate CPO evolution for prescribed slip-system CRSS values, so fabric type is an input and is therefore not directly linked to mantle conditions. As a result, these models struggle to capture fabric transitions as the flow field moves through different conditions. Linking CRSS to local conditions requires a map from conditions to fabric type. As discussed above, the standard choice is the 2D stress-water-content map (Figure~\ref{fig:bernardRelationshipsOlivineCPO2019-fig1}), and \textcite{karatoGeodynamicSignificanceSeismic2008} also suggested a 3D version that adds temperature. For example, \textcite{fratersImplementationUsabilityCrystal2021} implemented a preliminary D-Rex model in the ASPECT geodynamic code \parencite{bangerthASPECTAdvancedSolver2024} that determines fabric type from a digitized version of the \textcite{karatoGeodynamicSignificanceSeismic2008} map. A dynamic fabric map based on the current, local mantle conditions should improve both the realism of CPO evolution models and the reliability of flow inferences drawn from seismic anisotropy.
 
 \subsection{Scientific Questions and Objectives}
-% wip (roughly 1 page)
 % \begin{itemize}
 %   \item Question 1: Which variables control olivine fabric, and how do they interact?
 %   \item Question 2: How well can fabric be predicted, and with what uncertainty, from a multivariate set of controls?
@@ -142,73 +189,91 @@ This work will replace the single-fabric assumption with a quantitative treatmen
 %   \item Hypotheses, if applicable
 % \end{itemize}
 
-We propose the construction of a probabilistic ML classifier for mapping olivine CPO fabrics based on multivariate controls on CPO development. Meta-analysis of the resultant model and integration of the model into geodynamic models will allow us to evaluate the following questions:
+% FROM INTRO: We will (1) build and provide a central database of olivine fabrics, (2) train and validate the classifier, (3) perform a meta-analysis of the classifier to extract information about feature importance and interconnectedness, and (4) evaluate the model against the traditional 2D map for a simple numerical model of a subduction zone.
 
-\subsubsection{How well can olivine fabric be predicted, and with what uncertainty?} % * meta-analysis of model metrics, class balance?
+We propose a probabilistic ML classifier that maps olivine CPO fabric from multiple controls, including stress, water content, temperature, pressure, and strain geometry. Further analysis of the trained model and its integration into geodynamic models will allow us to address three questions:
+% \begin{enumerate}
+%     \item How reliably can olivine fabric be predicted, and with what uncertainty?
+%     \item Which factors, and which interactions among them, exert the strongest controls on olivine CPO?
+%     \item How does a probabilistic fabric treatment, relative to the traditional 2D map, change the predicted anisotropy and its interpretation in geodynamic models of a subduction zone?
+% \end{enumerate}
 
-\subsubsection{Which factors exact the strongest controls on olivine CPO?} % * feature importance analysis
+\subsubsection{How reliably can olivine fabric be predicted, and with what uncertainty?} % * meta-analysis of model metrics, class balance?
 
-\subsubsection{How does a probabilistic fabric treatment change interpretations of anisotropy (e.g., in subduction zones) in geodynamic models?} % * simple test geodynamic model, benchmark against other fabric evolution models (DREX, DREXM, DREX++, VPSC)
+% The traditional 2D map treats fabric as a deterministic function of stress and water content, with sharp boundaries between fabric types. Therefore, it provides no measure of uncertainty in the fabric assignment and no way to represent transitional or mixed fabrics (such as AG-type). A probabilistic classifier instead returns a probability for each fabric type, which quantifies confidence in the assignment and flags conditions where more than one fabric is plausible, including at transitions between fabrics.
+
+We will compile a database of olivine fabrics from laboratory experiments and natural samples, expanded from the recent compilation provided in \textcite{bernardRelationshipsOlivineCPO2019} with more recent experiments \parencite{meyersMicrostructuralEvolutionSan2026,austinReversibleGrainBoundary2026,christensenCompilationElasticAnisotropy2026}, and use it to train a probabilistic classifier of fabric type from various deformation conditions. The standard 2D map was built from early experiments \parencite{jungEffectWaterStress2006} and treats fabric as a deterministic function of stress and water content, with sharp boundaries between fabric types. Therefore, it provides no measure of uncertainty and no representation of transitional or mixed fabrics (such as AG-type). Even some of the most recent models for CPO evolution still assume activation of only a single slip system \parencite{rathmannSpectralDirectorsMethod2024}. A multivariate classifier that returns a probability for each fabric type should therefore predict fabric more accurately than the map and quantify confidence in each assignment, flagging conditions near transitions where more than one fabric is plausible. To be useful, it must be generalizable across fabric types and across laboratory and natural data, well calibrated, and cheap enough to run inside geodynamic simulations. Comparing its performance with the 2D map on the same data will show how reliably fabric can be predicted and where it remains uncertain.
+
+\subsubsection{Which factors, and which interactions among them, exert the strongest controls on olivine CPO?} % * feature importance analysis
+
+Laboratory studies have provided crucial information about how different factors contribute to the final fabric. However, it is difficult to rigorously deconvolve the impact of a single factor, such as temperature, from other effects experimentally. The learned weight of individual input features encodes its relative importance for a given predictive result \parencite{ewaldGuideFeatureImportance2024}. Methods for calculating feature importance will vary with the selected model architecture, but the principal stays the same. Furthermore, this feature importance analysis approach will enable direct testing and validation of the hypothesis that stress and water content are alone sufficient to determine fabric type. For example: if water content and temperature, rather than stress, are reported as the most important features while the remaining inputs are of low importance, a 2D map of temperature versus water content may be a sufficient improvement on the current map.
+
+And, while the water content-stress map suggests stress and water content are alone enough to predict the final fabric type, contributing factors such as temperature and pressure are inherently interdependent (e.g., temperature and pressure both increase with depth). ML models learn and represent complex relationships between different input features; it is important to note, however, learned relationships are correlative and physical interpretations of learned relationships requires verification through traditional scientific methods. For instance, accumulated local effects (ALE) plots \parencite{apleyVisualizingEffectsPredictor2020} and Shapley interactions \parencite{grabischAxiomaticApproachConcept1999,bordtShapleyValuesGeneralized2023} are model-agnostic approaches for measuring how feature interactions (or groups of features) impact a prediction. By focusing on an interpretable and explainable ML approach \parencite{murdochDefinitionsMethodsApplications2019,barredoarrietaExplainableArtificialIntelligence2020}, our analysis will provide independently useful results about the relative importance of different factors and the relationships between them, highlighting avenues for future research.
+
+% \subsubsection{How does a probabilistic fabric treatment change the predicted anisotropy and its interpretation in geodynamic models of a subduction zone?} % * simple test geodynamic model, benchmark against other fabric evolution models (DREX, DREXM, DREX++, VPSC)
+
+\subsubsection{Can a mixed fabric model better explain observed anisotropy above the mantle wedge?}
+
+In regions where trench-parallel anisotropy is observed in the mantle wedge, B-type olivine fabric is often invoked to explain the discrepancy with the trench-perpendicular fast directions expected from corner flow. However, B-type fabric may be too weak to produce strong trench-parallel anisotropy \parencite{skemerInfluenceWaterLPO2013}. At the same time, \textcite{bernardRelationshipsOlivineCPO2019} suggest B-type fabrics are more widespread than previously thought and occur over a wider range of conditions than shown in Figure~\ref{fig:karatoGeodynamicSignificanceSeismic2008-fig10}. Greater prevalence of B-type fabric does not alone resolve the problem of strength. We hypothesize mixed fabrics can better explain the orientation and strength of anisotropy in the wedge than a single B-type fabric. We will integrate the trained probabilistic classifier into a forward CPO evolution model coupled to a simple geodynamic simulation of a subduction zone. We will then calculate the resulting seismic anisotropy \parencite{faccendaECOMANOpensourcePackage2024} and evaluate whether pure B-type or mixed-fabric models better match observations. The simplified subduction zone scenario is a representative test case for a multifabric interpretation, and the approach could be applied to other settings, such as mantle plumes and spreading ridges.
 
 \subsection{Proposed Work}
-% wip The "how" and "how will we know", roughly 6--8 pages
+% wip proposed work
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{proposed_workflow}
-    \caption[Schematic of Proposed Workflow]{}
-    \label{fig:proposed_workflow}
-\end{figure}
+The value of our proposed model relies on its ability to outperform the existing 2D fabric map and prescribed CRSS values in CPO models. To that end, the classifier must be (1) \textbf{generalizable}, performing well across all fabric types and across data sources, including laboratory experiments and natural samples; (2) \textbf{well-calibrated}, so predicted probabilities reflect true likelihoods and can be used directly as uncertainty; and (3) of relatively \textbf{low computational expense}, to enable integration in geodynamic simulations. The proposed work for developing, evaluating, and testing such a model is described below.
 
-\subsubsection{Data Collection: Compile an experimental fabric database}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth]{proposed_workflow}
+%     \caption[Schematic of Proposed Workflow]{Overview of the proposed workflow from data inputs to expected results.}
+%     \label{fig:proposed_workflow}
+% \end{figure}
 
-\textcite{bernardRelationshipsOlivineCPO2019} recently compiled a comprehensive database of olivine CPO parameters, which will form the base for our training dataset. However, we will update the database with more recent studies of olivine CPO \parencite{kimCharacterizationDiffusionCreepOlivine2025,ismailDeformationUpperMantle2021,meyersMicrostructuralEvolutionSan2026,liuTypeBCrystallographicPreferred2024}.
+\subsubsection{Data Collection and Preparation of the Olivine Fabric Database}
+
+\textcite{bernardRelationshipsOlivineCPO2019} recently compiled a comprehensive database of olivine CPO parameters, which will form the base for our training dataset. However, we plan to update the database with more recent studies of olivine CPO \parencite{kimCharacterizationDiffusionCreepOlivine2025,ismailDeformationUpperMantle2021,meyersMicrostructuralEvolutionSan2026,liuTypeBCrystallographicPreferred2024}. The model will take stress magnitudes (estimated from paleopiezometry), water content, and temperature as input features to predict the likelihood a given sample is A-, B-, C-, D-, E-, or AG-type olivine fabric. Slip-system data from subgrain misorientation analysis will be used for validation but not as a model input, because slip system largely defines fabric type and is not available in geodynamic simulations. Figure~\ref{fig:bernardRelationshipsOlivineCPO2019-fig2} shows the global distribution of samples included in the compilation by \textcite{bernardRelationshipsOlivineCPO2019}.
+
+% We anticipate some notable limitations in the structure and content of the dataset, and will evaluate different methods for mitigating these issues.
+From an ML standpoint, our dataset of approximately 700 samples (after the update) is relatively small; however, traditional data augmentation methods for artificially increasing the dataset size, such as resampling, can result in relationships between input features and predicted fabrics that are physically inconsistent. Similarly, the dataset does not have a balanced class distribution (i.e., there not the same number of samples for each fabric class); this can result in a model that overpredicts fabrics occurring more frequently in the dataset. \textcite{bernardRelationshipsOlivineCPO2019} note the dataset may include more samples of uncommon fabrics relative to the natural distribution of fabrics as a consequence of which fabrics garner the most scientific interest.
 
 \begin{figure}[H]
     \centering
     \includegraphics[height=0.5\textheight]{bernardRelationshipsOlivineCPO2019-fig2}
-    \caption[Distribution of Samples Included in Dataset from \textcite{bernardRelationshipsOlivineCPO2019}]{}
+    \caption[Distribution of Samples Included in Dataset from \textcite{bernardRelationshipsOlivineCPO2019}]{Spatial (a), sample source (b), and fabric class (c) distribution of olivine CPO samples in the \textcite{bernardRelationshipsOlivineCPO2019} compilation. Note the imbalanced sample count for each fabric class; A- and D-type fabrics dominate the dataset.}
     \label{fig:bernardRelationshipsOlivineCPO2019-fig2}
 \end{figure}
 
-\subsubsection{Train the probabilistic ML classifier}
+A first-approach for mitigating class balance issues is to rebalance the classes relative to expected prevalence. However, it is inherently impossible to determine the relative natural distribution of fabrics; sampling is biased by scientific interest, ease of sample access/collection, and the nature of how xenoliths or obducted fabrics reach the surface. Furthermore, reducing the number of data points in our limited dataset is undesirable. Rather than modifying the dataset, using a loss function such as focal loss \parencite{linFocalLossDense2018}, logit adjustment \parencite{menonLongtailLearningLogit2021}, or label-distribution-aware margin (LDAM) loss \parencite{caoLearningImbalancedDatasets2019}, that adjusts for class imbalances allows us to maximize the dataset size without introducing potentially physically inconsistent relationships between features. Selecting an appropriate loss function will be a trial-and-error process during model architecture selection and hyperparameter tuning, described in the following section.
 
-Expected limitations: small training dataset, class imbalance may be biased toward uncommon fabrics \parencite{bernardRelationshipsOlivineCPO2019}
+The dataset will then be subdivided in a traditional intro training, validation, and test groups, with the addition of a blind test group. The \textcite{bernardRelationshipsOlivineCPO2019} data compilation includes 12 inconclusive samples (see Figure~\ref{fig:bernardRelationshipsOlivineCPO2019-fig2}c); these samples cannot be included in the training dataset, but will be used to evaluate how the model generalizes to unseen samples. We will perform a manual comparison between the model-predicted fabrics for the inconclusive samples with their computed pole figures; we suspect some inconclusive samples may be mixed fabric types, which may be more accurately captured by our probabilistic classifier, rather than a single fabric type. Training data will be used to train the model weights, validation data is used for hyperparameter tuning, and test data for final evaluation. For the test set, we will hold out a set of samples from a single locality; this will prevent the model from overfitting to samples that are too similar to the ones it has trained on, allowing us to determine the model's ability to generalize to new data.
 
-Prematurely committing to a model framework is against our best interests; rather, we propose comparing the efficacy of a few potential model frameworks.
+\subsubsection{Model Development}
 
-Random Forest (gradient boosting?)
+Rather than prematurely committing to a model framework, we will compare two potential model architecture candidates. We will train each with a comparable, limited hyperparameter-tuning budget and evaluate it on the same held-out data using grouped cross-validation, so that samples from the same study never appear in both training and validation. We will rank the models primarily by calibration and probabilistic accuracy metrics, (e.g., Brier score and categorical cross-entropy) and macro-averaged F1, evaluated on the validation data subset.
 
-Gaussian Process Classifier
+F1 is calculated as the harmonic mean between precision and recall, where precision is the fraction of samples predicted as that fabric that really are that fabric, and recall is the fraction of that fabric's samples the model finds \parencite{rainioEvaluationMetricsStatistical2024}. Macro-averaged F1 computes the unweighted mean of individual F1 scores for each of the classes (fabric types we aim to predict). Because F1 is computed from hard class assignments, it ignores the predicted probabilities, which is why calibration metrics are also necessary.
 
+Brier score (the mean squared difference between predicted class probabilities and the true outcomes) and categorical cross-entropy (the negative log of the probability assigned to the true class) are proper scoring rules, meaning they are minimized only by accurate, well-calibrated probabilities. They are well suited to this problem because the classifier's value lies in reporting how confident it is in each fabric assignment, not only which fabric it picks. A model that assigns high probability to the wrong fabric is penalized heavily, as is one that is unnecessarily uncertain about the right one, and categorical cross-entropy penalizes confident errors most severely \parencite{tervenComprehensiveSurveyLoss2025}. Both metrics are computed from the full probability vector rather than the single most likely class, so they capture the information that macro-averaged F1 ignores, and they are less sensitive to binning than calibration diagrams, which is helpful for a dataset of this size.
 
+Given our small, imbalanced dataset with limited input features, we anticipate that one of the following two architectures will perform best: gradient-boosted trees (GBT) \parencite{friedmanGreedyFunctionApproximation2001,chenXGBoostScalableTree2016a}, which are strong on small tabular data, or a deep ensemble neural network (DENN) \parencite{lakshminarayananSimpleScalablePredictive2017,jainDeepEnsemblesEpistemic2026}, which accommodates class-imbalance losses and provides uncertainty estimates through ensembling. Ensemble methods in general improve robustness to noise and data variance \parencite{mienyeSurveyEnsembleLearning2022,dongSurveyEnsembleLearning2020}.
 
-\subsubsection{Validate the probabilistic ML classifier}
+The GBT model architecture has been shown to perform well on small, tabular data, requiring less hyperparameter tuning than NN models. GBT models are computationally inexpensive to train and to run, which will make it a good fit for coupling to a geodynamic model. However, they do not extrapolate to unseen data well and characterizing epistemic uncertainty will require an ensemble GBT approach.
+The computational expense of a DENN scales with the size of the network, which should be small for this problem given the size of the training dataset. Because a DENN is an inherently an ensemble-style architecture, epistemic uncertainty is already computed. However, feature importance and interaction analysis is less straightforward in NN models.
 
-\subsubsection{Meta-analysis of the probabilistic ML classifier}
+The more performant preliminary GBT or DENN model will be selected to undergo additional hyperparameter tuning to maximize the model performance. Final quantitative evaluation of the model competence will use the same loss metrics described above, instead calculated on the test and blind test sets described in the previous section.
+% \subsubsection{Model Evaluation}
 
-- evaluate relationships between different features
-- feature importance analysis
+\subsubsection{Meta-analysis of Feature Importance and Interactions}
 
-\subsubsection{Evaluate the classifier on simple, instantaneous geodynamic model}
+% - evaluate relationships between different features
+% - feature importance analysis
 
-Can be applied mathematically at each node, for a model that tracks the relevant conditions
+\subsubsection{Test Case: Interpreting Multifabrics in a Simple Geodynamic Model}
 
-needs to be directly compared to results on same model for old 2D map; results for both compared to current understanding of CPO evolution: which is a better representation?
+% Can be applied mathematically at each node, for a model that tracks the relevant conditions
 
-how to deal with a model that does not keep track of some conditions?
+% needs to be directly compared to results on same model for old 2D map; results for both compared to current understanding of CPO evolution: which is a better representation?
 
-
-% \begin{itemize}
-%   \item Task 1: Compile an experimental fabric database (sources, variables, handling of sparse regions of parameter space)
-%   \item Task 2: Develop the probabilistic classifier (model choice, encoding of dependencies such as pressure--temperature, uncertainty output)
-%   \item Task 3: Validate (held-out experiments, comparison against the existing 2D map, sensitivity tests)
-%   \item Task 4: Apply to test cases (e.g., subduction-zone anisotropy; propagating fabric likelihoods into geodynamic or seismic forward models)
-%   \item Success metrics for each task: what result counts as success
-%   \item Timeline and milestones
-%   \item Risks and alternatives (e.g., limited training data, model overfitting)
-%   \item Expected outcomes, data/code sharing
-% \end{itemize}
+% how to deal with a model that does not keep track of some conditions?
 
 % * BIBLIOGRAPHY
 
