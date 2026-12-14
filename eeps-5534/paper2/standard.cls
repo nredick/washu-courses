@@ -13,9 +13,9 @@
 % XCharter is a Charter-family font with real small caps, so \scshape works
 % (ships with TeX Live). Fallback if unavailable:
 %   \setmainfont{Charter}
-\setmainfont{XCharter}
-% \setmainfont{Open Sans}
+% \setmainfont{XCharter}
 \setmainfont{Times New Roman}
+% \setmainfont{Open Sans}
 
 % ---------------------------------------------------------------
 % Packages
@@ -129,8 +129,8 @@
     backend=biber,
     hyperref=true,
     backref=false,
-    % style=authoryear-comp,
-    style=ieee,
+    style=authoryear-comp,
+    % style=ieee,
     maxcitenames=2,
     mincitenames=1,
     maxbibnames=99,
